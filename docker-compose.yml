@@ -1,0 +1,18 @@
+services:
+  video-cutter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env.example
+    environment:
+      APP_MODE: prod
+      STORAGE_BACKEND: local
+      LOCAL_OUTPUT_DIR: /app/output
+      VIDEO_CUT_CONCURRENCY: 2
+      MAX_FFMPEG_PROCESSES: 8
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
