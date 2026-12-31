@@ -1,11 +1,11 @@
 # Contributing to video-cutter
 
-感谢你对 `video-cutter` 的关注与贡献！无论是修复 Bug、改进场景切分算法、新增存储后端（如 S3 / MinIO / R2），还是完善文档，都非常欢迎。
+Thank you for your interest in contributing to `video-cutter`! Bug fixes, scene detection improvements, new storage backends (e.g. S3 / MinIO / R2), and documentation updates are all very welcome.
 
-## 开发环境搭建
+## Development Setup
 
-1. 确保本机已安装 Python 3.10+、`ffmpeg` 和 [uv](https://docs.astral.sh/uv/)。
-2. Fork 并克隆仓库：
+1. Make sure you have Python 3.10+, `ffmpeg`, and [uv](https://docs.astral.sh/uv/) installed.
+2. Fork and clone the repository:
 
 ```bash
 git clone https://github.com/<your-username>/video-cutter.git
@@ -13,13 +13,13 @@ cd video-cutter
 uv sync --group dev
 ```
 
-## 开发规范
+## Guidelines
 
-- 遵循 `pyproject.toml` 中的 Ruff 规则（行宽 100，Python 3.10+ 语法）。
-- 所有新增功能或 Bug 修复请补充对应的 `pytest` 测试用例。
-- 不要在代码、测试或示例配置中提交任何密钥、私有 Bucket 名称或真实业务地址。
+- Follow the Ruff lint and formatting rules configured in `pyproject.toml` (line length 100, Python 3.10+ syntax).
+- Add or update `pytest` tests for all bug fixes and new features.
+- Never commit credentials, private bucket names, or internal URLs in code, tests, or config templates.
 
-提交 PR 前请确认以下命令全部通过：
+Before opening a Pull Request, please ensure all checks pass:
 
 ```bash
 uv run ruff check src tests
@@ -27,8 +27,8 @@ uv run ruff format --check src tests
 uv run pytest -v
 ```
 
-## 提交 Pull Request
+## Submitting a Pull Request
 
-1. 基于 `main` 创建特性分支（例如 `feat/s3-storage` 或 `fix/audio-sync`）。
-2. 提交信息清晰描述变更原因与影响范围。
-3. 在 PR 描述中附上变更说明和本地验证结果。
+1. Create a feature branch from `main` (e.g. `feat/s3-storage` or `fix/audio-sync`).
+2. Write clear commit messages describing the motivation and scope of your changes.
+3. Include a concise summary and verification checklist in your PR description.
